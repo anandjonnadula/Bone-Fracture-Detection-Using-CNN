@@ -95,6 +95,10 @@ Add the live URL to the top of the GitHub `README.md` (there's a placeholder).
 
 ### Troubleshooting
 
+- **403 `storage.objects.get` on the first deploy** ("…-compute@developer.gserviceaccount.com
+  does not have storage.objects.get access") — on new projects the default build
+  account lacks permissions. Grant it the Cloud Run Builder role, then re-run the deploy:
+  `gcloud projects add-iam-policy-binding <PROJECT_ID> --member=serviceAccount:<PROJECT_NUMBER>-compute@developer.gserviceaccount.com --role=roles/run.builder`
 - **Build times out / fails** — re-run the command; Cloud Build caches layers so
   the second build is faster. TensorFlow is the slow part.
 - **Container fails to start** — check *Cloud Run → Logs*. Ensure `SYNC_JOBS=1`
